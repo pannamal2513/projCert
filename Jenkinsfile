@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Checkout'){
             steps {
-                git branch: 'master', url: 'https://github.com/reachouttoviji-viji/projCert.git'
+                git branch: 'master', url: 'https://github.com/pannamal2513/projCert.git'
             }
             }
         stage('Build Docker Image') {
@@ -16,7 +16,7 @@ pipeline {
                 sh '''
                 docker ps -q --filter "name=php-webapp" | xargs -r docker stop
                 docker ps -aq --filter "name=php-webapp" | xargs -r docker rm
-                docker run -d --name php-webapp -p 8082:80 php-webapp:latest
+                docker run -d --name php-webapp -p 8083:80 php-webapp:latest
                 '''
             }
         }
